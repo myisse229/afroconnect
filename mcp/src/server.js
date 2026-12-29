@@ -58,7 +58,7 @@ const dateSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD.');
 const dateRangeSchema = z.object({
   startDate: dateSchema.optional().describe('Inclusive local business date, YYYY-MM-DD.'),
   endDate: dateSchema.optional().describe('Exclusive local business date, YYYY-MM-DD.'),
-}).strict();
+}).strict().refine(value => Boolean(value.startDate) === Boolean(value.endDate), { message: 'Provide both startDate and endDate, or neither.' });
 
 function textResult(value) {
   return { content: [{ type: 'text', text: JSON.stringify(value, null, 2) }] };
