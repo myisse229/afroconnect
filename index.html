@@ -1,13 +1,63 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AfroConnect — Internet de proximité</title>
-    <script type="module" crossorigin src="/assets/afroconnect-rebuild.js?v=20261229"></script>
-    <link rel="stylesheet" crossorigin href="/assets/afroconnect-rebuild.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f1e5">
+  <meta name="description" content="AFROCONNECT connecte Adjarra et Avrankou avec des pass Wi-Fi accessibles, des solutions numériques et des projets éducatifs au Bénin.">
+  <title>AFROCONNECT — Le numérique, à portée de quartier</title>
+  <link rel="icon" href="/assets/afroconnect-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&family=Material+Symbols+Rounded&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="AFROCONNECT, accueil">
+      <img src="/assets/afroconnect-mark.png" alt="" width="48" height="48">
+      <span><strong>AFROCONNECT</strong><small>CONNECTER · INNOVER · RÉUSSIR</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+    <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+      <a href="#offres">Forfaits</a><a href="#couverture">Couverture</a><a href="#comment">Comment ça marche</a><a href="#couverture">Projets</a><a href="#revendeur">Revendeur</a>
+      <a class="nav-contact" href="#contact">Nous contacter <span aria-hidden="true">↗</span></a>
+      <a class="manager-button" href="/manager/">Office Manager <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="sun-mark" aria-hidden="true">☼</span> SOLAIRE &amp; COMMUNAUTAIRE <i></i></p>
+        <h1>Le numérique,<br>à portée de<br><em>quartier.</em></h1>
+        <p class="hero-description">Des pass Wi-Fi accessibles à Adjarra et Avrankou. Choisissez votre forfait, payez par Mobile Money ou auprès d’un revendeur, puis connectez-vous avec votre ticket.</p>
+        <div class="hero-actions"><a class="button button-red" href="#offres">Choisir mon pass <span>→</span></a><a class="button button-outline" href="#revendeur">Devenir revendeur</a></div>
+        <div class="trust-row"><span><b class="material-symbols-rounded" aria-hidden="true">lock</b> Connexion sécurisée</span><span><b class="material-symbols-rounded" aria-hidden="true">bolt</b> Achat simple</span><span><b class="material-symbols-rounded" aria-hidden="true">location_on</b> Réseau local</span></div>
+      </div>
+      <div class="hero-visual"><img src="/assets/hero-market.png" alt="Commerçante à Adjarra utilisant son téléphone sur son étal" fetchpriority="high"><div class="wifi-badge"><span aria-hidden="true">◔</span><strong>Le Wi-Fi<br>du quartier</strong></div><div class="hero-caption"><span class="live-dot"></span> Connectés, tout près de vous</div></div>
+    </section>
+    <div class="color-rule" aria-hidden="true"><i></i><i></i><i></i></div>
+    <section class="plans section-wrap" id="offres">
+      <div class="section-intro"><p class="eyebrow">NOS FORFAITS WI-FI <i></i></p><h2>Des pass simples<br>et accessibles<br><em>pour tous.</em></h2><p>Restez connecté pour vos études, votre travail, vos démarches ou vos activités du quotidien, à Adjarra et Avrankou.</p><a class="text-link" href="#comment">Voir comment se connecter <span>→</span></a></div>
+      <div class="plans-content">
+        <div class="plan-grid">
+          <article class="plan-card plan-gold"><span class="plan-icon material-symbols-rounded" aria-hidden="true">wifi</span><p class="plan-price">100 <small>FCFA</small></p><h3>Pass 5 heures</h3><span class="plan-swoosh"></span><p>Pour vos besoins rapides.</p><a href="https://wa.me/2290196109244?text=Bonjour%20AFROCONNECT%2C%20je%20souhaite%20acheter%20le%20pass%20100F." target="_blank" rel="noopener">Choisir ce pass <span>→</span></a></article>
+          <article class="plan-card plan-peach"><span class="plan-icon material-symbols-rounded" aria-hidden="true">wifi</span><p class="plan-price">500 <small>FCFA</small></p><h3>Pass 3 jours</h3><span class="plan-swoosh"></span><p>Restez connecté plusieurs jours.</p><a href="https://wa.me/2290196109244?text=Bonjour%20AFROCONNECT%2C%20je%20souhaite%20acheter%20le%20pass%20500F." target="_blank" rel="noopener">Choisir ce pass <span>→</span></a></article>
+          <article class="plan-card plan-rust featured"><span class="popular-tag">Le plus choisi</span><span class="plan-icon material-symbols-rounded" aria-hidden="true">wifi</span><p class="plan-price">3 000 <small>FCFA</small></p><h3>Pass 30 jours</h3><span class="plan-swoosh"></span><p>La tranquillité pendant 30 jours.</p><a href="https://wa.me/2290196109244?text=Bonjour%20AFROCONNECT%2C%20je%20souhaite%20acheter%20le%20pass%203000F." target="_blank" rel="noopener">Choisir ce pass <span>→</span></a></article>
+          <article class="plan-card plan-sage"><span class="plan-icon material-symbols-rounded" aria-hidden="true">wifi</span><p class="plan-price">200 <small>FCFA</small></p><h3>Pass 1 jour</h3><span class="plan-swoosh"></span><p>Une journée entière en ligne.</p><a href="https://wa.me/2290196109244?text=Bonjour%20AFROCONNECT%2C%20je%20souhaite%20acheter%20le%20pass%20200F." target="_blank" rel="noopener">Choisir ce pass <span>→</span></a></article>
+          <article class="plan-card plan-lime"><span class="plan-icon material-symbols-rounded" aria-hidden="true">wifi</span><p class="plan-price">1 000 <small>FCFA</small></p><h3>Pass 7 jours</h3><span class="plan-swoosh"></span><p>Une semaine sans coupure.</p><a href="https://wa.me/2290196109244?text=Bonjour%20AFROCONNECT%2C%20je%20souhaite%20acheter%20le%20pass%201000F." target="_blank" rel="noopener">Choisir ce pass <span>→</span></a></article>
+          <article class="plan-card plan-family"><span class="family-icon material-symbols-rounded" aria-hidden="true">home</span><p class="plan-price">6 000 <small>FCFA</small></p><h3>Pass Family · 3 appareils</h3><span class="plan-swoosh"></span><p>Un mois de connexion à partager.</p><a href="https://wa.me/2290196109244?text=Bonjour%20AFROCONNECT%2C%20je%20souhaite%20acheter%20le%20pass%20Family%206000F." target="_blank" rel="noopener">Choisir ce pass <span>→</span></a></article>
+        </div>
+        <div class="payment-note"><span class="phone-icon material-symbols-rounded" aria-hidden="true">smartphone</span><div><strong>Paiement facile</strong><small>Par MTN MoMo, Moov Money, Celtiis ou chez un revendeur près de vous.</small></div><a href="#comment" aria-label="Découvrir le paiement facile">→</a></div>
+      </div>
+    </section>
+    <section class="how-section" id="comment"><div class="section-wrap how-inner"><div><p class="eyebrow">COMMENT ÇA MARCHE <i></i></p><h2>En ligne en<br><em>trois étapes.</em></h2></div><div class="steps"><article><span>01</span><div><h3>Choisissez votre pass</h3><p>Une durée adaptée à vos journées, votre semaine ou votre foyer.</p></div></article><article><span>02</span><div><h3>Payez facilement</h3><p>Par Mobile Money ou directement auprès de nos revendeurs locaux.</p></div></article><article><span>03</span><div><h3>Connectez-vous</h3><p>Utilisez les identifiants de votre ticket sur le réseau AFROCONNECT.</p></div></article></div></div></section>
+    <section class="impact section-wrap" id="couverture"><div class="impact-image"><img src="/assets/school-computer-center.png" alt="Élèves béninois apprenant ensemble devant un ordinateur" loading="lazy"><div class="image-label">Apprendre. Créer. Réussir.</div></div><div class="impact-copy"><p class="eyebrow">NOTRE IMPACT LOCAL <i></i></p><h2>Une connectivité utile pour <em>la communauté.</em></h2><article class="impact-item"><span class="impact-symbol material-symbols-rounded" aria-hidden="true">wifi</span><div><h3>Connectivité de proximité</h3><p>Un accès Internet fiable à Adjarra et Avrankou pour les habitants, les élèves, les commerçants et les acteurs locaux.</p></div></article><article class="impact-item"><span class="impact-symbol school material-symbols-rounded" aria-hidden="true">school</span><div><h3>Projet de centre informatique scolaire</h3><p>Nous déployons des centres informatiques dans les écoles pour offrir aux élèves un accès durable au numérique et à l’apprentissage.</p><a class="text-link" href="/Afroconnect_Centre_Informatique.pdf" target="_blank" rel="noopener">Découvrir le projet <span>↗</span></a></div></article></div></section>
+    <section class="coverage-band"><div class="coverage-inner"><span class="coverage-wifi material-symbols-rounded" aria-hidden="true">wifi</span><h2>Adjarra, Avrankou et leurs quartiers<br>plus proches du monde.</h2><a class="button button-cream" href="#offres">Choisir mon pass <span>→</span></a></div></section>
+    <section class="reseller section-wrap" id="revendeur"><div class="reseller-copy"><p class="eyebrow">LE RÉSEAU GRANDIT AVEC VOUS <i></i></p><h2>Faites grandir la connexion dans votre <em>quartier.</em></h2><p>Rejoignez notre réseau local et proposez les pass AFROCONNECT à votre clientèle.</p><div class="reseller-perks"><div><b>10%</b><span>de commission<br>sur vos ventes</span></div><div><b>∞</b><span>Pass partenaire<br>illimité</span></div><div><b>◎</b><span>Suivi simple<br>et assistance</span></div></div><a class="button button-green" href="https://wa.me/2290196109244?text=Bonjour%20AFROCONNECT%2C%20je%20souhaite%20devenir%20revendeur." target="_blank" rel="noopener">Devenir revendeur <span>→</span></a></div><div class="reseller-stamp"><span>AU CŒUR<br>DE VOTRE<br>QUARTIER</span><i>✳</i></div></section>
+    <section class="faq-section"><div class="section-wrap faq-inner"><div><p class="eyebrow">BESOIN D’AIDE ? <i></i></p><h2>Vos questions,<br><em>nos réponses.</em></h2><p>Une question sur votre pass ? Notre équipe locale est là pour vous aider.</p><a class="text-link" href="https://wa.me/2290196109244" target="_blank" rel="noopener">Écrire sur WhatsApp <span>↗</span></a></div><div class="faq-list"><details><summary>Comment choisir mon pass Wi-Fi ? <span>+</span></summary><p>Choisissez la durée qui correspond à votre besoin : de 5 heures à 30 jours. Le pass Family permet de connecter jusqu’à 3 appareils pendant 30 jours.</p></details><details><summary>Comment payer mon pass ? <span>+</span></summary><p>Vous pouvez payer par MTN MoMo, Moov Money, Celtiis ou auprès d’un revendeur AFROCONNECT. Contactez-nous pour être guidé.</p></details><details><summary>Où le réseau AFROCONNECT est-il disponible ? <span>+</span></summary><p>Notre réseau Wi-Fi de proximité dessert actuellement des quartiers d’Adjarra et d’Avrankou au Bénin.</p></details><details><summary>Le pass fonctionne-t-il sur plusieurs appareils ? <span>+</span></summary><p>Les pass individuels sont prévus pour un appareil. Le pass Family 6 000 FCFA permet jusqu’à trois appareils.</p></details><details><summary>J’ai besoin d’aide pour me connecter. <span>+</span></summary><p>Vérifiez les identifiants indiqués sur votre ticket puis contactez notre équipe sur WhatsApp au +229 01 96 10 92 44.</p></details></div></div></section>
+  </main>
+  <footer class="site-footer" id="contact"><a class="brand footer-brand" href="#accueil"><img src="/assets/afroconnect-mark.png" alt="" width="44" height="44"><span><strong>AFROCONNECT</strong><small>CONNECTER · INNOVER · RÉUSSIR</small></span></a><a href="https://afroconnectworld.com" target="_blank" rel="noopener"><span class="footer-icon material-symbols-rounded" aria-hidden="true">public</span> afroconnectworld.com</a><a href="https://wa.me/2290196109244" target="_blank" rel="noopener"><span class="footer-icon whatsapp material-symbols-rounded" aria-hidden="true">chat</span> WhatsApp : +229 01 96 10 92 44</a><a href="mailto:contact@afroconnectworld.com"><span class="footer-icon material-symbols-rounded" aria-hidden="true">mail</span> contact@afroconnectworld.com</a><a class="footer-manager" href="/manager/">Office Manager →</a><small class="copyright">© <span id="year">2026</span> AFROCONNECT · Porto-Novo, Bénin</small></footer>
+</body>
 </html>
