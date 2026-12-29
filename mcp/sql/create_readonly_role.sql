@@ -10,8 +10,20 @@ BEGIN
 END
 $$;
 
+-- Keep the role unprivileged even if it was created manually beforehand.
+ALTER ROLE afroconnect_mcp_ro
+  NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS NOINHERIT;
 ALTER ROLE afroconnect_mcp_ro SET default_transaction_read_only = on;
-DO $ BEGIN EXECUTE format('GRANT CONNECT ON DATABASE %I TO afroconnect_mcp_ro', current_database()); END $;
+
+DO $$
+BEGIN
+  EXECUTE format(
+    'GRANT CONNECT ON DATABASE %I TO afroconnect_mcp_ro',
+    current_database()
+  );
+END
+$$;
+
 GRANT USAGE ON SCHEMA public TO afroconnect_mcp_ro;
 GRANT SELECT ON TABLE
   public.plans,
