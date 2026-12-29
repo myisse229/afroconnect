@@ -1,5 +1,4 @@
 import 'dotenv/config';
-import crypto from 'node:crypto';
 import express from 'express';
 import helmet from 'helmet';
 import pg from 'pg';
@@ -7,6 +6,7 @@ import { createMcpExpressApp } from '@modelcontextprotocol/express';
 import { toNodeHandler } from '@modelcontextprotocol/node';
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
+import { safeTokenEqual, validateDateRange } from './security.js';
 
 const { Pool } = pg;
 const PORT = Number(process.env.PORT || 8080);
@@ -28,13 +28,6 @@ const pool = new Pool({
   // Defense in depth. The database role itself must also be SELECT-only.
   options: '-c default_transaction_read_only=on'
 });
-
-function safeTokenEqual(received, expected) {
-  if (typeof received !== 'string' || typeof expected !== 'string') return false;
-  const a = Buffer.from(received);
-  const b = Buffer.from(expected);
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
-}
 
 function requireMcpToken(req, res, next) {
   const header = req.get('authorization') || '';
@@ -66,18 +59,6 @@ const dateRangeSchema = z.object({
   startDate: dateSchema.optional().describe('Inclusive local business date, YYYY-MM-DD.'),
   endDate: dateSchema.optional().describe('Exclusive local business date, YYYY-MM-DD.'),
 }).strict();
-
-function validateDateRange(startDate, endDate, maxDays = 93) {
-  if (!startDate || !endDate) throw new Error('Both startDate and endDate are required.');
-  const start = new Date(`${startDate}T00:00:00Z`);
-  const end = new Date(`${endDate}T00:00:00Z`);
-  if (!Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime()) ||
-      start.toISOString().slice(0, 10) !== startDate ||
-      end.toISOString().slice(0, 10) !== endDate ||
-      end <= start || (end - start) / 86400000 > maxDays) {
-    throw new Error(`Invalid date range. Use valid dates, endDate after startDate, maximum ${maxDays} days.`);
-  }
-}
 
 function textResult(value) {
   return { content: [{ type: 'text', text: JSON.stringify(value, null, 2) }] };
