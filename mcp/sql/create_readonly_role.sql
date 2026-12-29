@@ -11,7 +11,7 @@ END
 $$;
 
 ALTER ROLE afroconnect_mcp_ro SET default_transaction_read_only = on;
-GRANT CONNECT ON DATABASE CURRENT_DATABASE TO afroconnect_mcp_ro;
+DO $ BEGIN EXECUTE format('GRANT CONNECT ON DATABASE %I TO afroconnect_mcp_ro', current_database()); END $;
 GRANT USAGE ON SCHEMA public TO afroconnect_mcp_ro;
 GRANT SELECT ON TABLE
   public.plans,
